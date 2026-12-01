@@ -31,6 +31,7 @@ jobs:
         run: npm install
       - name: Build site
         env:
+          # Public client config; access is constrained by Supabase RLS and server RPCs.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
@@ -41,4 +42,3 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
-
