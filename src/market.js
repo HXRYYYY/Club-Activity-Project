@@ -1,4 +1,4 @@
-export const instruments=[{symbol:'RELIANCE',name:'Reliance Industries',price:1428.35,change:1.42,sector:'Energy'},{symbol:'TCS',name:'Tata Consultancy Services',price:3921.8,change:.86,sector:'Technology'},{symbol:'HDFCBANK',name:'HDFC Bank',price:1724.5,change:-.38,sector:'Banking'},{symbol:'INFY',name:'Infosys Limited',price:1846.2,change:2.16,sector:'Technology'},{symbol:'ICICIBANK',name:'ICICI Bank',price:1280.75,change:.73,sector:'Banking'},{symbol:'TATAMOTORS',name:'Tata Motors',price:962.3,change:-1.12,sector:'Automotive'},{symbol:'ITC',name:'ITC Limited',price:438.65,change:.24,sector:'Consumer'},{symbol:'SBIN',name:'State Bank of India',price:821.4,change:1.05,sector:'Banking'},{symbol:'BHARTIARTL',name:'Bharti Airtel',price:1682.9,change:.58,sector:'Telecom'},{symbol:'LT',name:'Larsen & Toubro',price:3486,change:-.22,sector:'Infrastructure'},{symbol:'NIFTYBEES',name:'Nippon India ETF Nifty 50',price:286.35,change:.67,sector:'ETF'},{symbol:'GOLDBEES',name:'Nippon India ETF Gold BeES',price:64.72,change:.31,sector:'ETF'}];
+export const instruments=[{symbol:'RELIANCE',name:'Reliance Industries',price:1428.35,sector:'Energy'},{symbol:'TCS',name:'Tata Consultancy Services',price:3921.8,sector:'Technology'},{symbol:'HDFCBANK',name:'HDFC Bank',price:1724.5,sector:'Banking'},{symbol:'INFY',name:'Infosys Limited',price:1846.2,sector:'Technology'},{symbol:'ICICIBANK',name:'ICICI Bank',price:1280.75,sector:'Banking'},{symbol:'TATAMOTORS',name:'Tata Motors',price:962.3,sector:'Automotive'},{symbol:'ITC',name:'ITC Limited',price:438.65,sector:'Consumer'},{symbol:'SBIN',name:'State Bank of India',price:821.4,sector:'Banking'},{symbol:'BHARTIARTL',name:'Bharti Airtel',price:1682.9,sector:'Telecom'},{symbol:'LT',name:'Larsen & Toubro',price:3486,sector:'Infrastructure'},{symbol:'NIFTYBEES',name:'Nippon India ETF Nifty 50',price:286.35,sector:'ETF'},{symbol:'GOLDBEES',name:'Nippon India ETF Gold BeES',price:64.72,sector:'ETF'}];
 
 export const simulatedYearSeconds=240;
 export const competitionSeconds=45*60;
@@ -34,6 +34,5 @@ export const scenarioAtPhase=phase=>{
  if(p<.82)return 'Global risk-off and oil-price pressure';
  return 'Festive demand and quarterly earnings';
 };
-export const history=Array.from({length:28},(_,i)=>({day:`${i+1}`,value:Math.round((1220+i*5.4+Math.sin(i*.62)*34+Math.cos(i*.21)*19)*100)/100}));
 export const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
 

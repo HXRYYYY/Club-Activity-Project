@@ -1,43 +1,42 @@
 # INVESTLAB India
 
-An India-focused investment learning simulation. The public app runs a deterministic, synthetic market replay: one simulated year takes four minutes, replayed smoothly and repeatedly through each 45-minute competition. It is not live market data and does not reproduce or claim to reproduce actual historical returns.
+An India-focused investment learning simulation. The public app runs a deterministic synthetic market replay: one simulated year takes four minutes and repeats during each 45-minute competition. It is not live market data or an actual historical return series.
 
-## Included
+## What the app includes
 
-- React/Vite app with overview, simulated Indian instruments, portfolio, competition rooms, and lessons.
-- Supabase email/password authentication, row-level security, and server-side functions for room joins, host controls, simulated quotes, orders, portfolio valuation, and leaderboard.
-- Competition rooms support up to 50 players. The market replay is anchored to the server clock for shared rooms, and trades use the same server-calculated quote shown to players.
-- Scenarios include Budget/infrastructure, monsoon/rural demand, RBI policy, a global risk-off/oil event, and festive demand/earnings. Their effects are smooth and moderate, not random microsecond jumps.
-- No broker connection, real money, authorized data feed, or live NSE quotes.
+- Simulated Indian stocks and ETFs, changing prices, range-aware portfolio charts, movers, dynamic index illustrations, order history, and educational notes.
+- Shared Supabase competition rooms with a server-controlled clock and quotes, virtual trades, participant roster, host controls, and a ranked leaderboard for up to 50 players.
+- Equal starting cash of ₹2,50,000 per player. Ranking is portfolio equity (cash plus holdings), then join time.
+- Smooth Budget, monsoon, RBI, oil/risk-off, and festive/earnings scenarios. The repeatable path is synthetic and deterministic.
 
-## Local setup
+No broker, real money, authorized market feed, or live NSE prices are connected.
 
-1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. Run `npm install` then `npm run dev`.
-4. In a fresh Supabase project, apply `supabase/schema.sql`, then `supabase/simulation_migration.sql` in the SQL editor.
+## Setup
 
-Never put a Supabase service-role key in browser configuration. Only the public anon/publishable key belongs in `VITE_` variables.
+1. Add the Supabase project URL and public publishable key to GitHub Actions repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. In Supabase SQL Editor, apply `supabase/schema.sql`, then `supabase/simulation_migration.sql`, then `supabase/final_rules_migration.sql`.
+3. In Supabase Authentication → Sign In / Providers, enable anonymous sign-ins. The game asks for a team name and the shared team entry code `BMT`. The code is a simple classroom gate, not strong security; anyone who knows it can enter. Supabase still assigns each device a separate identity for shared rooms.
+4. Run `npm install` and `npm run dev` for local development.
 
-## Public deployment
+Never use a Supabase secret/service-role key in the browser. Only its public publishable key belongs in the site build.
 
-Live site: https://hxryyyy.github.io/Club-Activity-Project/
+## Links
 
-GitHub Pages builds from the public repository via `.github/workflows/pages.yml`. Pushes to `main` trigger a build and deployment. GitHub Actions repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are used during the build.
+- Public app: https://hxryyyy.github.io/Club-Activity-Project/
+- Player entry: https://hxryyyy.github.io/Club-Activity-Project/?role=player
+- Host entry: https://hxryyyy.github.io/Club-Activity-Project/?role=host
 
-## Start a match
+GitHub Pages deploys from the public repository when a commit lands on `main`. A player entry opens the join-room flow; a host entry opens the create-room flow. The database enforces actual host permissions.
 
-1. Each player creates a Supabase account and signs in.
-2. A host creates a competition and shares the invite code.
-3. Players join before the host starts the match.
-4. The host starts the 45-minute match. It can be paused and resumed; elapsed time is retained.
-5. The market follows the same one-year replay every four minutes. Prices and market events are synthetic, deterministic, and identical across players in a room. Orders execute at the server-calculated price.
+## Run a competition
 
-The separate-account room, trade, and leaderboard flow still needs a live multi-account acceptance run before relying on it for an event.
+1. Each person opens their link, enters a team name and `BMT`, then signs in anonymously on that device.
+2. The host creates a room and shares its invite code with players.
+3. Players join while the room is waiting. The host starts the 45-minute clock after everyone is ready.
+4. The host may pause, resume, or end the match. Orders are whole-unit, virtual buy/sell orders; each participant starts with ₹2,50,000.
+5. The leaderboard ranks total equity and the room shows final status when the round ends.
 
-## Limits and disclaimers
+## Limits
 
-The market path is original simulated data for learning; it is not an authorized market data source and should not be presented as real historical data. No investment advice is provided.
-
-GitHub Pages is available for public repositories on GitHub Free. GitHub documents a recommended 1 GB source repository, a 1 GB published-site maximum, and a soft 100 GB/month bandwidth limit. Its terms do not allow Pages as free hosting for a primarily commercial SaaS business. Supabase Free projects may pause after seven days of low activity and have plan quotas. Check current provider limits before an event or commercial launch.
+The synthetic price path is for education and does not represent real or licensed market data. Supabase Free projects can pause after inactivity and have quotas. GitHub Pages has free-tier limits and is not intended as free hosting for a primarily commercial SaaS product. Check provider limits before a large event or commercial use. A separate-device multi-player acceptance run is still needed before depending on it for a live event.
 
