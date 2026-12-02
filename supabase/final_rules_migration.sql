@@ -1,6 +1,11 @@
 -- INVESTLAB permissions and competition-flow hardening.
 -- Apply after schema.sql and simulation_migration.sql.
 
+-- Supabase REST access needs SQL grants in addition to RLS policies.
+grant usage on schema public to authenticated;
+grant select on public.profiles,public.competitions,public.competition_players,public.market_prices,public.holdings,public.orders to authenticated;
+grant delete on public.competition_players to authenticated;
+
 -- Room creation and membership changes must pass the SECURITY DEFINER RPCs.
 drop policy if exists competitions_create_host on public.competitions;
 drop policy if exists competitions_host_remove on public.competitions;
@@ -62,3 +67,4 @@ begin
 end;$$;
 revoke all on function public.place_virtual_order(uuid,text,text,numeric) from public;
 grant execute on function public.place_virtual_order(uuid,text,text,numeric) to authenticated;
+
