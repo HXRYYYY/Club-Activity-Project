@@ -68,3 +68,24 @@ end;$$;
 revoke all on function public.place_virtual_order(uuid,text,text,numeric) from public;
 grant execute on function public.place_virtual_order(uuid,text,text,numeric) to authenticated;
 
+create or replace function public.get_competition_leaderboard(p_competition uuid)
+returns table(player_id uuid,display_name text,cash numeric,portfolio_value numeric)
+language plpgsql stable security definer set search_path=public,pg_temp as $$
+declare v_room public.competitions;v_elapsed_ms double precision;v_phase double precision;
+begin
+ if auth.uid() is null or not public.is_competition_player(p_competition) then raise exception 'Join this competition first';end if;
+ select * into v_room from public.competitions where id=p_competition;
+ v_elapsed_ms:=v_room.elapsed_seconds*1000.0;
+ if v_room.status='live' and v_room.segment_started_at is not null then v_elapsed_ms:=v_elapsed_ms+greatest(0,extract(epoch from(clock_timestamp()-v_room.segment_started_at))*1000.0);end if;
+ v_phase:=(v_elapsed_ms/1000.0)/v_room.sim_year_seconds-floor((v_elapsed_ms/1000.0)/v_room.sim_year_seconds);
+ return query select cp.player_id,coalesce(p.display_name,'Investor'),cp.cash,
+  cp.cash+coalesce(sum(h.quantity*public.simulated_market_price(mp.symbol,mp.price,v_phase)),0) as portfolio_value
+ from public.competition_players cp left join public.profiles p on p.id=cp.player_id
+ left join public.holdings h on h.competition_id=cp.competition_id and h.player_id=cp.player_id
+ left join public.market_prices mp on mp.symbol=h.symbol
+ where cp.competition_id=p_competition
+ group by cp.player_id,p.display_name,cp.cash,cp.joined_at
+ order by portfolio_value desc,cp.joined_at asc;
+end;$$;
+revoke all on function public.get_competition_leaderboard(uuid) from public;
+grant execute on function public.get_competition_leaderboard(uuid) to authenticated;
